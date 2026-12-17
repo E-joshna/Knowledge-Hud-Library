@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BG09 | Knowledge Hub Library — Smart Digital Library</title>
+  <meta name="description" content="Discover books, locate exact physical shelves, borrow titles, set study reminders, and read library-authorized PDF editions.">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" id="brandLink">
+      <span class="logo" aria-hidden="true">K</span>
+      <span>
+        <strong>Knowledge Hub Library</strong>
+        <small>BG09 SMART DIGITAL LIBRARY</small>
+      </span>
+    </a>
+
+    <nav class="main-nav" aria-label="Primary navigation">
+      <a href="#list-search" class="nav-link" data-nav="list-search">List Search</a>
+      <a href="#catalog" class="nav-link" data-nav="catalog">Explore</a>
+      <a href="#digital-library" class="nav-link" data-nav="digital-library">Read &amp; Download</a>
+      <a href="#reviews-analytics" class="nav-link" data-nav="reviews-analytics">Reviews</a>
+      <a href="#reminders-hub" class="nav-link" data-nav="reminders-hub">Reminders</a>
+      <a href="#shelf-map" class="nav-link" data-nav="shelf-map">Shelf Map</a>
+      <a href="#features" class="nav-link" data-nav="features">Features</a>
+      <button id="workspaceBtn" class="nav-link nav-btn hide" type="button"></button>
+    </nav>
+
+    <div class="header-actions">
+      <button id="headerAiBtn" class="icon-btn" type="button" title="Ask Knowledge Hub AI Library Assistant" aria-label="AI Library Assistant">
+        <span aria-hidden="true">✨</span>
+      </button>
+      <button id="themeToggleBtn" class="icon-btn" type="button" title="Switch reading theme (Light / Dark / Sepia)" aria-label="Switch theme">
+        <span id="themeIcon" aria-hidden="true">☀️</span>
+      </button>
+      <button id="headerReminderBtn" class="icon-btn" type="button" title="Active Study Reminders" aria-label="Active Study Reminders">
+        <span aria-hidden="true">⏰</span>
+        <span id="remBadge" class="badge hide">0</span>
+      </button>
+      <button id="notifBell" class="icon-btn hide" type="button" title="Notifications" aria-label="Notifications">
+        <span aria-hidden="true">🔔</span>
+        <span id="notifBadge" class="badge hide">0</span>
+      </button>
+      <button id="account" class="btn soft" type="button">Login / Register</button>
+      <button id="mobileMenuBtn" class="icon-btn mobile-only" type="button" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <nav id="mobileNavDrawer" class="mobile-nav-drawer hide" aria-label="Mobile navigation">
+    <a href="#list-search" class="nav-link" data-nav="list-search">List Search</a>
+    <a href="#catalog" class="nav-link" data-nav="catalog">Explore Catalog</a>
+    <a href="#digital-library" class="nav-link" data-nav="digital-library">Read &amp; Download PDFs</a>
+    <a href="#reviews-analytics" class="nav-link" data-nav="reviews-analytics">Reviews &amp; Graph</a>
+    <a href="#reminders-hub" class="nav-link" data-nav="reminders-hub">Reminders &amp; Timer</a>
+    <a href="#shelf-map" class="nav-link" data-nav="shelf-map">Shelf Map</a>
+    <a href="#features" class="nav-link" data-nav="features">Features</a>
+    <button id="mobileWorkspaceBtn" class="btn sm soft hide" type="button">My Library</button>
+  </nav>
+
+  <div id="top"></div>
+
+  <!-- Student / Admin Workspace Drawer Section (shown when opened) -->
+  <section id="workspaceSection" class="workspace-section hide" aria-live="polite">
+    <div class="container">
+      <div class="workspace-head">
+        <div>
+          <span class="eyebrow" id="workspaceEyebrow">PERSONAL WORKSPACE</span>
+          <h2 id="workspaceTitle">My Library</h2>
+        </div>
+        <div class="workspace-head-actions">
+          <button id="closeWorkspace" class="btn outline" type="button">← Back to Catalog</button>
+          <button id="logoutBtn" class="btn danger-soft" type="button">Sign out</button>
+        </div>
+      </div>
+      <div id="workspaceTabs" class="tabs" role="tablist"></div>
+      <div id="workspaceBody" class="workspace-body"></div>
+    </div>
+  </section>
+
+  <!-- Landing + Catalog -->
+  <div id="publicLanding">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">A SMARTER WAY TO READ</span>
+        <h1>Your next chapter<br><em>starts here.</em></h1>
+        <p class="lead">
+          Discover curated academic and classic titles, pinpoint their exact building, rack, and shelf, borrow copies in one click, and build a focused study routine.
+        </p>
+        <div class="hero-cta">
+          <a class="btn primary" href="#catalog">Explore the library ↗</a>
+          <button id="join" class="btn outline" type="button">Join the library</button>
+        </div>
+        <div class="ticks">
+          <span>✦ Exact Shelf Finder</span>
+          <span>✦ Study Reminders</span>
+          <span>✦ Authorized Digital PDFs</span>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="art-blob">
+          <div class="book b1">
+            <span>READ</span>
+            <span>GROW</span>
+          </div>
+          <div class="book b2">
+            <span>IDEAS</span>
+            <span>LIVE</span>
+          </div>
+          <div class="book b3">
+            <span>NEW</span>
+            <span>CHAPTERS</span>
+          </div>
+        </div>
+        <div class="floating-locator">
+          <small>LIVE SHELF LOCATOR</small>
+          <strong>C Block · Floor 1 · Lab 102</strong>
+          <span>Rack 01 · Shelf 04 — Available</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-wrap" aria-label="Library statistics">
+      <div class="stats">
+        <div>
+          <b id="countBooks">—</b>
+          <small>BOOK TITLES</small>
+        </div>
+        <div>
+          <b id="countCopies">—</b>
+          <small>AVAILABLE COPIES</small>
+        </div>
+        <div>
+          <b id="countCategories">—</b>
+          <small>SUBJECT AREAS</small>
+        </div>
+        <div>
+          <b>24/7</b>
+          <small>DIGITAL DISCOVERY</small>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <section id="list-search" class="list-search-section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">CORE FEATURE · LIBRARY BOOK SEARCH</span>
+              <h2>Check Book Availability &amp; List Position.</h2>
+              <p class="section-sub">Enter book names into a library list (or use the main catalog), then search any book title to view its availability and exact position.</p>
+            </div>
+            <div class="chips" id="listModeTabs">
+              <button type="button" class="chip active" data-list-mode="custom">Custom Library List</button>
+              <button type="button" class="chip" data-list-mode="catalog">Main Library Catalog</button>
+            </div>
+          </div>
+
+          <div class="list-search-grid">
+            <div class="list-panel" id="customListPanel">
+              <div class="list-panel-head">
+                <strong>1. Library Book List (<span id="customListCount">0</span>)</strong>
+                <div class="row-actions">
+                  <button type="button" class="btn sm soft" id="loadCatalogToListBtn">Load Main Catalog</button>
+                  <button type="button" class="btn sm outline" id="clearCustomListBtn">Clear</button>
+                </div>
+              </div>
+
+              <form id="addListBookForm" class="inline-form">
+                <input id="newListBookInput" type="text" placeholder="Enter a book name to add to list..." required aria-label="Book name to add">
+                <button class="btn sm primary" type="submit">+ Add Book</button>
+              </form>
+
+              <details class="bulk-details">
+                <summary>Or paste/enter multiple book names (comma or new-line separated)</summary>
+                <form id="bulkListForm" class="form" style="margin-top:10px">
+                  <textarea id="bulkListInput" rows="3" placeholder="The Alchemist&#10;Clean Code&#10;Atomic Habits"></textarea>
+                  <div><button class="btn sm soft" type="submit">Accept Book List</button></div>
+                </form>
+              </details>
+
+              <ol id="customBookList" class="numbered-book-list"></ol>
+            </div>
+
+            <div class="list-panel">
+              <div class="list-panel-head">
+                <strong id="searchStepTitle">2. Search Book Title in List</strong>
+              </div>
+              <form id="listTitleSearchForm" class="inline-form">
+                <input id="listSearchTitleInput" type="text" placeholder="Enter book title to search (e.g. Clean Code)..." required aria-label="Book title to search">
+                <button class="btn primary" type="submit">Search List</button>
+              </form>
+
+              <div id="listSearchResult" class="list-result-box">
+                <p class="section-sub">Enter a book title above and click <strong>Search List</strong> to see whether it is available and its exact position in the list.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="catalog" class="catalog-section">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">THE COLLECTION</span>
+            <h2>Find a book worth opening.</h2>
+            <p class="section-sub">Search by title, author, ISBN, category, or physical location.</p>
+          </div>
+          <div class="result-meta row-actions">
+            <span id="resultCount" class="pill-muted">Loading catalog...</span>
+            <button id="catalogAddBookBtn" class="btn sm primary" type="button">+ Add Book</button>
+          </div>
+        </div>
+
+        <div class="search-panel">
+          <div class="search-row">
+            <div class="search-input-wrap">
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <input id="query" type="search" placeholder="Search title, author, ISBN, room, or building..." aria-label="Search books">
+            </div>
+            <select id="category" aria-label="Filter by category">
+              <option value="">All categories</option>
+            </select>
+            <select id="building" aria-label="Filter by building">
+              <option value="">All buildings</option>
+            </select>
+            <select id="sortBy" aria-label="Sort books">
+              <option value="title">Sort: Title (A–Z)</option>
+              <option value="author">Sort: Author (A–Z)</option>
+              <option value="available">Sort: Most available</option>
+              <option value="rating">Sort: Highest rated</option>
+              <option value="newest">Sort: Newest added</option>
+            </select>
+          </div>
+
+          <div class="filter-bar">
+            <div id="categoryChips" class="chips" aria-label="Quick category filters"></div>
+            <div class="filter-right">
+              <label class="toggle-label">
+                <input id="only" type="checkbox">
+                <span>Available copies only</span>
+              </label>
+              <label class="toggle-label">
+                <input id="pdfOnly" type="checkbox">
+                <span>Downloadable PDF only</span>
+              </label>
+              <button id="clearFilters" class="btn-text hide" type="button">Reset filters</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="recentBar" class="recent-bar hide"></div>
+        <div id="books" class="book-grid"></div>
+      </section>
+
+      <section id="digital-library" class="digital-library-section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">DIGITAL READING ROOM · READ &amp; DOWNLOAD</span>
+              <h2>Read Online &amp; Download Books.</h2>
+              <p class="section-sub">Open authorized digital PDF editions directly in your browser or download them for offline study.</p>
+            </div>
+            <div class="row-actions">
+              <span id="digitalCount" class="pill-muted">Loading PDFs...</span>
+              <button id="digitalAddPdfBtn" class="btn sm primary" type="button">+ Add Book PDF</button>
+            </div>
+          </div>
+
+          <div class="search-panel" style="margin-bottom:20px">
+            <div class="search-row" style="grid-template-columns:1fr auto">
+              <div class="search-input-wrap">
+                <span class="search-icon" aria-hidden="true">⌕</span>
+                <input id="digitalQuery" type="search" placeholder="Filter digital PDF books by title, author, or category..." aria-label="Search digital PDF books">
+              </div>
+              <select id="digitalCategory" aria-label="Filter digital books by category">
+                <option value="">All PDF categories</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="digitalBooks" class="book-grid"></div>
+        </div>
+      </section>
+
+      <section id="reminders-hub" class="reminders-section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">ACTIVE STUDY ROUTINE</span>
+              <h2>Study &amp; Return Reminders.</h2>
+              <p class="section-sub">Set active reminders with live countdowns and instant in-app &amp; browser notifications.</p>
+            </div>
+            <div class="row-actions">
+              <span class="status-pill status-ok" id="remEnginePill">● Reminder Engine Active</span>
+              <button type="button" class="btn sm outline" id="desktopNotifBtn">Enable Browser Alerts</button>
+            </div>
+          </div>
+
+          <div class="list-search-grid">
+            <div class="list-panel">
+              <div class="list-panel-head">
+                <strong>Schedule a New Reminder</strong>
+              </div>
+              <form id="homeReminderForm" class="form">
+                <label>Reminder Title
+                  <input id="homeRemTitle" name="title" type="text" required placeholder="e.g. Read Clean Code Ch. 3 or Return book">
+                </label>
+                <label>Trigger Date &amp; Time
+                  <input id="homeRemAt" name="at" type="datetime-local" required>
+                </label>
+                <div>
+                  <span style="display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:6px">Quick Presets:</span>
+                  <div class="chips">
+                    <button type="button" class="chip" data-preset-sec="10">+10 sec (Test)</button>
+                    <button type="button" class="chip" data-preset-sec="300">+5 min</button>
+                    <button type="button" class="chip" data-preset-sec="1800">+30 min</button>
+                    <button type="button" class="chip" data-preset-sec="3600">+1 hour</button>
+                  </div>
+                </div>
+                <div>
+                  <button class="btn primary" type="submit">⏰ Set Active Reminder</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="list-panel">
+              <div class="list-panel-head">
+                <strong>Active &amp; Scheduled Reminders (<span id="homeRemCount">0</span>)</strong>
+                <span class="row-sub" id="homeRemModeNote">Saved to your browser</span>
+              </div>
+              <div id="homeRemindersList"></div>
+            </div>
+          </div>
+
+          <div class="list-panel pomodoro-card" style="margin-top:18px">
+            <div class="list-panel-head">
+              <div>
+                <strong>🍅 Focus Study Timer &amp; Reading Tracker</strong>
+                <span class="row-sub" style="display:block">Stay focused with timed study blocks and track your completed reading sessions.</span>
+              </div>
+              <div class="chips" id="pomoModeChips">
+                <button type="button" class="chip active" data-pomo-min="25" data-pomo-mode="focus">25m Focus</button>
+                <button type="button" class="chip" data-pomo-min="5" data-pomo-mode="break">5m Break</button>
+                <button type="button" class="chip" data-pomo-min="15" data-pomo-mode="long_break">15m Long</button>
+                <button type="button" class="chip" data-pomo-sec="10" data-pomo-mode="demo">10s Demo</button>
+              </div>
+            </div>
+
+            <div class="pomo-body">
+              <div class="pomo-clock-wrap">
+                <div id="pomoClock" class="pomo-clock">25:00</div>
+                <div id="pomoStatusText" class="row-sub">Ready to focus</div>
+              </div>
+              <div class="pomo-controls-wrap">
+                <label style="font-size:12px;font-weight:700;display:block;margin-bottom:8px">Link Study Book (optional)
+                  <select id="pomoBookSelect" style="width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;margin-top:4px;font-family:inherit;background:white">
+                    <option value="0">General Study Session</option>
+                  </select>
+                </label>
+                <div class="row-actions">
+                  <button type="button" class="btn sm primary" id="pomoStartBtn">▶ Start</button>
+                  <button type="button" class="btn sm soft" id="pomoPauseBtn" disabled>⏸ Pause</button>
+                  <button type="button" class="btn sm outline" id="pomoResetBtn">↺ Reset</button>
+                  <button type="button" class="btn sm outline" id="pomoLogBtn">✓ Log Session</button>
+                </div>
+              </div>
+              <div class="pomo-stats-wrap">
+                <div class="list-metric"><small>FOCUS MINUTES</small><strong id="pomoTotalMins">0 min</strong></div>
+                <div class="list-metric"><small>SESSIONS LOGGED</small><strong id="pomoTotalSess">0</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="shelf-map" class="shelf-map-section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">CAMPUS NAVIGATION</span>
+              <h2>Interactive Shelf Map.</h2>
+              <p class="section-sub">Browse where books live across buildings, floors, rooms, racks, and shelves.</p>
+            </div>
+            <div id="shelfBuildingTabs" class="chips"></div>
+          </div>
+          <div id="shelfMapGrid" class="shelf-map-grid"></div>
+        </div>
+      </section>
+
+      <section id="book-requests" class="requests-section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">COMMUNITY WISHLIST</span>
+              <h2>Request a New Book.</h2>
+              <p class="section-sub">Looking for a textbook or edition not yet in the catalog? Request it or upvote student requests.</p>
+            </div>
+          </div>
+          <div class="list-search-grid">
+            <div class="list-panel">
+              <div class="list-panel-head">
+                <strong>Submit a Book Request</strong>
+              </div>
+              <form id="requestBookForm" class="form">
+                <div class="form-grid-2">
+                  <label>Book Title *<input name="title" required placeholder="e.g. Designing Data-Intensive Applications"></label>
+                  <label>Author<input name="author" placeholder="e.g. Martin Kleppmann"></label>
+                </div>
+                <div class="form-grid-2">
+                  <label>Category<input name="category" placeholder="Computer Science"></label>
+                  <label>Your Name<input name="requested_by" placeholder="Student name"></label>
+                </div>
+                <div><button class="btn primary" type="submit">Request Book</button></div>
+              </form>
+            </div>
+            <div class="list-panel">
+              <div class="list-panel-head">
+                <strong>Requested Books (<span id="reqCount">0</span>)</strong>
+              </div>
+              <div id="requestsList"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="reviews-analytics" class="reviews-section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">READER FEEDBACK &amp; ANALYTICS</span>
+              <h2>Book Reviews &amp; Rating Graph.</h2>
+              <p class="section-sub">Explore star rating distributions for every book and compare top-reviewed library titles.</p>
+            </div>
+            <div class="row-actions">
+              <select id="reviewBookSelect" aria-label="Select a book to inspect its review graph" style="padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:white;font-family:inherit;font-size:13px">
+                <option value="">All Library Reviews (Overview)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="list-search-grid">
+            <div class="list-panel">
+              <div class="list-panel-head">
+                <strong id="revGraphTitle">Overall Library Rating Distribution</strong>
+              </div>
+              <div id="overallReviewGraph"></div>
+            </div>
+
+            <div class="list-panel">
+              <div class="list-panel-head">
+                <strong>Top Reviewed Books Graph</strong>
+                <span class="row-sub">Click any book to read or review</span>
+              </div>
+              <div id="topReviewedChart"></div>
+            </div>
+          </div>
+
+          <div id="selectedBookReviewsWrap" class="list-panel hide" style="margin-top:18px"></div>
+        </div>
+      </section>
+
+      <section id="features" class="features">
+        <div class="container">
+          <span class="eyebrow">MORE THAN A CATALOGUE</span>
+          <h2>Your reading life, organised.</h2>
+          <div class="features-grid">
+            <article>
+              <span class="feat-icon" aria-hidden="true">⌖</span>
+              <h3>Exact shelf finder</h3>
+              <p>Locate any book down to its building, floor, room, rack, and shelf before you even walk into the stacks.</p>
+            </article>
+            <article>
+              <span class="feat-icon" aria-hidden="true">◷</span>
+              <h3>Study reminders</h3>
+              <p>Schedule personal study sessions and get live in-app and browser alerts while your workspace is open.</p>
+            </article>
+            <article>
+              <span class="feat-icon" aria-hidden="true">♡</span>
+              <h3>Personal discovery</h3>
+              <p>Save favourites, write reviews, track loans, join waitlists, and get recommendations tailored to your interests.</p>
+            </article>
+            <article>
+              <span class="feat-icon" aria-hidden="true">▣</span>
+              <h3>Digital reading</h3>
+              <p>Read or download library-authorized PDF editions directly inside your browser with admin rights verification.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Knowledge Hub Library · BG09</strong>
+        <p>Smart Digital Library &amp; Campus Shelf Locator</p>
+      </div>
+      <div class="footer-links">
+        <a href="#catalog">Catalog</a>
+        <a href="#shelf-map">Shelf Map</a>
+        <a href="#features">Features</a>
+      </div>
+      <div class="footer-note">
+        <span>© 2026 BG09 · Read more. Discover more. Grow more.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div id="modal" class="shade hide" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="dialog" id="dialogBox">
+      <button id="close" class="close" type="button" aria-label="Close modal">×</button>
+      <div id="content"></div>
+    </div>
+  </div>
+
+  <div id="activeReminderAlert" class="rem-alert hide" role="alert" aria-live="assertive">
+    <div>
+      <small>⏰ ACTIVE STUDY REMINDER</small>
+      <strong id="remAlertTitle">Study time!</strong>
+    </div>
+    <div class="row-actions">
+      <button type="button" class="btn sm soft" id="remSnoozeBtn">Snooze 5m</button>
+      <button type="button" class="btn sm primary" id="remDismissBtn">Dismiss</button>
+    </div>
+  </div>
+
+  <!-- Floating AI Library Assistant -->
+  <button id="aiToggleBtn" class="ai-fab no-print" type="button" aria-label="Open Knowledge Hub AI Library Assistant">
+    <span>✨</span>
+    <span>Ask Knowledge Hub AI</span>
+  </button>
+
+  <aside id="aiPanel" class="ai-panel hide no-print" aria-label="Knowledge Hub AI Library Assistant">
+    <div class="ai-head">
+      <div>
+        <strong>✨ Knowledge Hub AI · Library Assistant</strong>
+        <small>Powered by C Backend Search &amp; Shelf Engine</small>
+      </div>
+      <div class="row-actions">
+        <button id="aiClearBtn" class="btn sm soft" type="button" title="Clear chat">Clear</button>
+        <button id="aiCloseBtn" class="close" style="position:static" type="button" aria-label="Close AI Assistant">×</button>
+      </div>
+    </div>
+
+    <div class="ai-prompts" id="aiPromptChips">
+      <button type="button" class="chip" data-ai-prompt="Where is Clean Code?">Where is Clean Code?</button>
+      <button type="button" class="chip" data-ai-prompt="Show downloadable PDF books">Downloadable PDFs</button>
+      <button type="button" class="chip" data-ai-prompt="Recommend Computer Science books">Recommend CS books</button>
+      <button type="button" class="chip" data-ai-prompt="My loans and library stats">My loans &amp; stats</button>
+    </div>
+
+    <div id="aiMessages" class="ai-messages" aria-live="polite"></div>
+
+    <form id="aiForm" class="ai-form">
+      <input id="aiInput" type="text" placeholder="Ask about books, shelves, PDFs..." required autocomplete="off" aria-label="Message Knowledge Hub AI">
+      <button class="btn sm primary" type="submit">Send</button>
+    </form>
+  </aside>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

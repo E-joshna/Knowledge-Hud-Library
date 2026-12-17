@@ -1,0 +1,107 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Length 1237 >>
+stream
+BT
+/F2 16 Tf 54 745 Td (Structure and Interpretation of Computer Programs) Tj
+/F1 10 Tf 0 -18 Td (Harold Abelson & Gerald Jay Sussman \(MIT OCW CC-BY-SA Study Guide\)  |  Page 1 of 2) Tj
+ET
+0.84 0.90 0.85 RG 1 w 54 716 m 558 716 l S
+BT
+/F1 11 Tf 54 692 Td
+(BG09 Leaf & Library - Open Educational Study Edition) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(Title: Structure and Interpretation of Computer Programs \(Study Companion\)) Tj
+0 -16 Td
+(Authors: Harold Abelson & Gerald Jay Sussman \(CC BY-SA 4.0\)) Tj
+0 -16 Td
+(Physical Location: C Block | Floor 1 | Lab 102 | Rack 02 | Shelf 02) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(1. BUILDING ABSTRACTIONS WITH PROCEDURES) Tj
+0 -16 Td
+(A powerful programming language is more than just a means for instructing) Tj
+0 -16 Td
+(a computer to perform tasks. The language also serves as a framework within) Tj
+0 -16 Td
+(which we organize our ideas about processes.) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(Three mechanisms for combining simple ideas into complex ones:) Tj
+0 -16 Td
+(  1. Primitive expressions - simplest entities the language is concerned with.) Tj
+0 -16 Td
+(  2. Means of combination - building compound elements from simpler ones.) Tj
+0 -16 Td
+(  3. Means of abstraction - naming compound elements as units.) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 839 >>
+stream
+BT
+/F2 16 Tf 54 745 Td (Structure and Interpretation of Computer Programs) Tj
+/F1 10 Tf 0 -18 Td (Harold Abelson & Gerald Jay Sussman \(MIT OCW CC-BY-SA Study Guide\)  |  Page 2 of 2) Tj
+ET
+0.84 0.90 0.85 RG 1 w 54 716 m 558 716 l S
+BT
+/F1 11 Tf 54 692 Td
+(2. BUILDING ABSTRACTIONS WITH DATA) Tj
+0 -16 Td
+(Data abstraction is a methodology that enables us to isolate how a) Tj
+0 -16 Td
+(compound data object is used from the details of how it is constructed) Tj
+0 -16 Td
+(from more primitive data objects.) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(3. MODULARITY, OBJECTS, AND STATE) Tj
+0 -16 Td
+(Two prominent organizational strategies for large systems: viewing a system) Tj
+0 -16 Td
+(as a collection of distinct objects whose behaviors change over time, or) Tj
+0 -16 Td
+(viewing it as a stream of information flowing through processing stages.) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000191 00000 n 
+0000000266 00000 n 
+0000001555 00000 n 
+0000001691 00000 n 
+0000002581 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+2717
+%%EOF
