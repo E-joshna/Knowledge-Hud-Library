@@ -294,7 +294,47 @@ for (const b of seedCatalog) {
     run('UPDATE books SET pdf = ?, pdf_allowed = ? WHERE id = ?', b[16], b[17], existing.id);
   }
 }
+// Import the 1000-book library catalogue
+const importedBooksPath = path.join(ROOT, 'library_1000_books.json');
 
+if (fs.existsSync(importedBooksPath)) {
+  const importedBooks = JSON.parse(
+    fs.readFileSync(importedBooksPath, 'utf8')
+  );
+
+  let importedCount = 0;
+
+  for (const b of importedBooks) {
+    const title = String(b.title || '').trim();
+    const author = String(b.author || '').trim();
+
+    if (!title || !author) continue;
+
+    const exists = get(
+      'SELECT id FROM books WHERE LOWER(title) = LOWER(?) AND LOWER(author) = LOWER(?)',
+      title,
+      author
+    );
+
+    if (exists) continue;
+
+    run(
+      `INSERT INTO books
+      (title, author, category, cover, total, available, rack, shelf)
+      VALUES (?, ?, ?, ?, 1, 1, ?, ?)`,
+      title,
+      author,
+      b.category || 'General',
+      b.cover_url || '',
+      b.rack_number ? `Rack ${b.rack_number}` : '',
+      b.shelf_number ? `Shelf ${b.shelf_number}` : ''
+    );
+
+    importedCount++;
+  }
+
+  console.log(`Imported ${importedCount} new books.`);
+}
 for (const [name, email, sid, ints] of [
   ['Priya Nair', 'priya@bg09.local', 'BG09-2026-088', 'Science, Philosophy, Mathematics'],
   ['Rohan Verma', 'rohan@bg09.local', 'BG09-2026-104', 'Computer Science, Self-help, Fiction']
